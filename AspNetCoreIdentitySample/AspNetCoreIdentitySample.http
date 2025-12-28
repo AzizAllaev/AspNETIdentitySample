@@ -1,0 +1,6 @@
+@AspNetCoreIdentitySample_HostAddress = http://localhost:5128
+
+GET {{AspNetCoreIdentitySample_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
