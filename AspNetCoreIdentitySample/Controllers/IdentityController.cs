@@ -9,11 +9,13 @@ namespace AspNetCoreIdentitySample.Controllers
 	[Route("[controller]")]
 	public class IdentityController : ControllerBase
 	{
-		private readonly UserManager<User> _manager;
+		private readonly UserManager<User> _usermanager;
+		private readonly SignInManager<User> _signinmanager;
 
-		public IdentityController(UserManager<User> manager)
+		public IdentityController(UserManager<User> usermanager, SignInManager<User> singinmanager)
 		{
-			_manager = manager;
+			_usermanager = usermanager;
+			_signinmanager = singinmanager;
 		}
 
 		[HttpPost("Registration")]
@@ -25,7 +27,7 @@ namespace AspNetCoreIdentitySample.Controllers
 				UserName = data.Username,
 			};
 
-			await _manager.CreateAsync(user, data.Username);
+			await _usermanager.CreateAsync(user, data.Username);
 
 			return Ok();
 		}
@@ -33,7 +35,7 @@ namespace AspNetCoreIdentitySample.Controllers
 		//[HttpPost("Authentication")]
 		//public async Task<ActionResult> Authentication(AuthenticationData data)
 		//{
-
+		//	_signinmanager.CheckPasswordSignInAsync()
 		//}
 	}
 }
